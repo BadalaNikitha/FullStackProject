@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Generator</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🍳 Recipe Generator</div>
+    <div class="menu">
+        <a href="#">Home</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Ingredient Based Recipe Generator</h1>
+    <p>Turn your available ingredients into delicious recipes instantly</p>
+</div>
+
+<!-- MAIN CARD -->
+<div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="ingredients" placeholder="Enter ingredients like tomato, onion, rice" required>
+        <button type="submit">Generate Recipe</button>
+    </form>
+
+    {% if recipes %}
+    {% for recipe in recipes %}
+    <div class="recipe-box">
+        <h3>{{ recipe.name }}</h3>
+        <p><b>Ingredients:</b> {{ recipe.ingredients }}</p>
+        <p><b>Steps:</b> {{ recipe.steps }}</p>
+        <p><b>Time:</b> {{ recipe.time }} minutes</p>
+        <p><b>Category:</b> {{ recipe.category }}</p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p style="margin-top:20px;">No matching recipes found.</p>
+{% endif %}
+
+
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+    <h2>Contact</h2>
+    <p><b>Project:</b> Ingredient Based Recipe Generator</p>
+    <p><b>Developed By:</b> Deepthi, Apoorva, Nikitha</p>
+    <p><b>Tech Stack:</b> Python, Django, HTML, CSS, SQL</p>
+    <p><b>Email:</b> abc@example.com</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Ingredient Based Recipe Generator | Designed Professionally
+</div>
+
+</body>
+</html>
